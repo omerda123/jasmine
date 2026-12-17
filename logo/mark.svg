@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" role="img" aria-label="יסמין דניאל">
+  <g fill="#2f5d50">
+    <path d="M0-4C-11-14-12-34 0-44 12-34 11-14 0-4Z"/>
+    <path d="M0-4C-11-14-12-34 0-44 12-34 11-14 0-4Z" transform="rotate(72)"/>
+    <path d="M0-4C-11-14-12-34 0-44 12-34 11-14 0-4Z" transform="rotate(144)"/>
+    <path d="M0-4C-11-14-12-34 0-44 12-34 11-14 0-4Z" transform="rotate(216)"/>
+    <path d="M0-4C-11-14-12-34 0-44 12-34 11-14 0-4Z" transform="rotate(288)"/>
+  </g>
+  <circle r="7" fill="#c9775a"/>
+</svg>
