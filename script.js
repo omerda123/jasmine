@@ -1,6 +1,6 @@
 (() => {
   // ===== פרטי קשר – לעדכן כאן =====
-  const CONTACT_EMAIL = "Jasmine13da@gmail.com";
+  const CONTACT_EMAIL = "info@jasmine-consulting.co.il";
   // כתובת פרופיל הלינקדאין, לדוגמה: "https://www.linkedin.com/in/jasmine-daniel"
   // כל עוד ריק – הקישורים ללינקדאין מוסתרים באתר.
   const LINKEDIN_URL = "https://www.linkedin.com/in/jasmine-daniel-3280903a4/";
