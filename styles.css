@@ -239,6 +239,7 @@ p { margin: 0 0 1em; }
 .quote.tagline { font-style: italic; letter-spacing: .01em; margin-top: 4rem; }
 
 /* Hero additions */
+h1 .eyebrow { font-family: var(--sans); line-height: 1.5; }
 .hero-points {
   list-style: none; padding: 0; margin: 1.3rem 0 0;
   display: flex; flex-wrap: wrap; gap: .5rem 1.4rem;
