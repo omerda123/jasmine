@@ -276,11 +276,16 @@ h1 .eyebrow { font-family: var(--sans); line-height: 1.5; }
   content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%;
   border: 2px solid rgba(242, 195, 174, .25); left: -60px; bottom: -70px;
 }
-.example-tag {
-  display: inline-block; margin: 0 0 .8rem; padding: .2em .8em; border-radius: 999px;
-  background: rgba(242, 195, 174, .18); color: var(--peach); font-size: .8rem; font-weight: 500; letter-spacing: .06em;
-}
-.example h3 { color: var(--white); font-family: var(--serif); font-size: 1.5rem; margin-bottom: .6rem; }
+.method-grid-single { grid-template-columns: 1fr; }
+.method-grid-single .method-text { max-width: 860px; margin-inline: auto; }
+.examples-head { text-align: center; margin: 3rem 0 1.5rem; }
+.examples-head h3 { font-family: var(--serif); font-weight: 500; font-size: 1.7rem; margin: 0 0 .3rem; color: var(--green-dark); }
+.examples-head p { margin: 0; color: var(--muted); }
+.examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.examples .example { display: flex; flex-direction: column; }
+.examples .example h4 { color: var(--white); font-family: var(--serif); font-weight: 500; font-size: 1.4rem; line-height: 1.3; margin: 0 0 .6rem; }
+.examples .example-bottom { margin-top: auto; }
+.examples-note { text-align: center; margin: 1.6rem 0 0; font-weight: 500; color: var(--green-dark); }
 .example p { color: rgba(246, 239, 230, .88); font-size: .98rem; }
 .example ul { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: .55rem; }
 .example li { position: relative; padding-right: 1.4rem; font-size: .95rem; line-height: 1.55; }
@@ -435,6 +440,7 @@ h1 .eyebrow { font-family: var(--sans); line-height: 1.5; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .exp-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
   .method-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .examples { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 780px) {
@@ -518,7 +524,7 @@ h1 .eyebrow { font-family: var(--sans); line-height: 1.5; }
   .level h4 { font-size: 1rem; margin-top: .1rem; }
   .level p { font-size: .9rem; }
   .example { padding: 1.4rem 1.3rem; }
-  .example h3 { font-size: 1.25rem; }
+  .examples .example h4 { font-size: 1.25rem; }
   .example li { font-size: .9rem; }
   .not-therapy { margin-top: 1.6rem; font-size: .84rem; padding: .85rem 1rem; text-align: right; }
 
