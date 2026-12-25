@@ -49,11 +49,12 @@
     items.forEach((el) => el.classList.add("visible"));
   }
 
-  // Contact form -> opens the visitor's mail client with a pre-filled message
-  // (static site, no backend). Swap for Formspree / Netlify Forms if preferred.
+  // Contact form -> sent straight to the inbox through FormSubmit (static site, no backend).
+  // The first submission triggers a confirmation email that must be approved once.
+  // If sending fails, fall back to a pre-filled message in the visitor's mail client.
   const form = document.getElementById("contact-form");
   const note = document.getElementById("form-note");
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     let valid = true;
     form.querySelectorAll("[required]").forEach((input) => {
@@ -75,9 +76,34 @@
       "",
       d.message || "",
     ].join("\n");
-    window.location.href =
-      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
     note.style.color = "";
-    note.textContent = "תודה! תוכנת הדואר שלך תיפתח לשליחת ההודעה.";
+    note.textContent = "הפנייה נשלחת…";
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: subject,
+          _template: "table",
+          "שם": d.name,
+          "ארגון": d.company || "-",
+          "טלפון": d.phone,
+          "הודעה": d.message || "-",
+        }),
+      });
+      const result = await res.json();
+      if (!res.ok || String(result.success) !== "true") throw new Error(result.message);
+      form.reset();
+      note.textContent = "תודה! הפנייה נשלחה ואחזור אליכם בהקדם.";
+    } catch {
+      note.style.color = "#c0392b";
+      note.textContent = "השליחה לא הצליחה. נפתחה הודעת מייל מוכנה לשליחה, ואפשר גם להתקשר או לכתוב בוואטסאפ.";
+      window.location.href =
+        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    } finally {
+      button.disabled = false;
+    }
   });
 })();
