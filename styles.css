@@ -203,6 +203,36 @@ p { margin: 0 0 1em; }
   stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
 
+/* Workshops and lectures */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#workshops .section-head p { text-wrap: balance; }
+.offers-title { font-family: var(--serif); font-size: 1.7rem; margin: 2.8rem 0 1.1rem; }
+.section-head + .offers-title { margin-top: 0; }
+.offers { display: grid; gap: 1.6rem; }
+.offers-3 { grid-template-columns: repeat(3, 1fr); }
+.offers-2 { grid-template-columns: repeat(2, 1fr); }
+.offers:has(details[open]) { align-items: start; }
+.offer { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-soft); overflow: hidden; }
+.offer-art { height: 190px; display: grid; place-items: center; overflow: hidden; }
+.offer-art img { width: 150px; height: auto; }
+.offer-art-sage { background: #a9c0b4; }
+.offer-art-peach { background: var(--peach); }
+.offer-art-clay { background: #e3b59f; }
+.offer-body { padding: 1.5rem 1.6rem 1.6rem; }
+.offer h4 { font-family: var(--serif); font-weight: 700; font-size: 1.45rem; line-height: 1.25; margin: 0 0 .3rem; color: var(--green-dark); text-wrap: balance; }
+.offer p { font-size: 1rem; line-height: 1.6; margin: 0; }
+.offer .offer-who { color: var(--terracotta-ink); font-weight: 500; font-size: .95rem; margin-bottom: .6rem; }
+.offer details { margin-top: .9rem; }
+.offer summary { cursor: pointer; width: fit-content; padding: .3rem 0; font-weight: 500; color: var(--green); }
+.offer summary:hover { color: var(--green-dark); text-decoration: underline; }
+.offer summary:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+.offer h5 { font-weight: 500; font-size: 1.02rem; margin: .9rem 0 .4rem; color: var(--green-dark); }
+.offer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.offer li { position: relative; padding-right: 1.2rem; font-size: 1rem; line-height: 1.5; }
+.offer li::before { content: ""; position: absolute; right: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); }
+.offer .offer-note { margin-top: .9rem; color: var(--muted); }
+.offers-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.6rem; }
+
 /* Approach */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; counter-reset: s; }
 .step { position: relative; padding: 1.5rem 0 0; border-top: 2px solid var(--sand-2); }
@@ -435,12 +465,19 @@ h1 .eyebrow { font-family: var(--sans); line-height: 1.5; }
   .cards-4 { grid-template-columns: repeat(2, 1fr); }
 }
 
+@media (min-width: 781px) and (max-width: 960px) {
+  .main-nav { gap: 1.1rem; font-size: .95rem; }
+  .main-nav a { white-space: nowrap; }
+  .main-nav .nav-phone { display: none; }
+}
+
 @media (max-width: 960px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .exp-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
   .method-grid { grid-template-columns: 1fr; gap: 2rem; }
   .examples { grid-template-columns: 1fr; }
+  .offers-3, .offers-2 { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 780px) {
@@ -509,6 +546,14 @@ h1 .eyebrow { font-family: var(--sans); line-height: 1.5; }
   .card h3 { font-size: 1.05rem; margin: .1rem 0 .25rem; }
   .card p { font-size: .92rem; line-height: 1.6; }
   .card:hover { transform: none; }
+
+  /* Workshops: shorter picture strip */
+  .offers { gap: .9rem; }
+  .offers-title { font-size: 1.4rem; margin: 1.8rem 0 .8rem; }
+  .offer-art { height: 120px; }
+  .offer-art img { width: 96px; }
+  .offer-body { padding: 1.1rem 1.2rem 1.2rem; }
+  .offer h4 { font-size: 1.3rem; }
 
   /* Hero additions */
   .hero-points { margin-top: 1rem; gap: .35rem 1rem; font-size: .92rem; }
