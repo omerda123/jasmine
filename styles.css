@@ -236,6 +236,27 @@ p { margin: 0 0 1em; }
 .offer h3 + ul { margin-top: .8rem; }
 .workshop-art { border-radius: 999px 999px var(--radius) var(--radius); width: min(100%, 340px); margin-inline: auto; padding: 3rem 2rem 1.5rem; }
 .workshop-art img { width: 210px; height: auto; margin-inline: auto; }
+.lectures-link { text-align: center; margin: 1rem 0 0; }
+.hero-plain { padding-bottom: 3.5rem; }
+.lecture-head { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; align-items: center; margin-bottom: 2rem; }
+.lecture-head .offer-art { border-radius: var(--radius); }
+.lecture-head h2 { margin-bottom: .3em; }
+.lecture-head p { margin: 0 0 .4em; }
+.lecture-who { color: var(--terracotta-ink); font-weight: 500; }
+.lecture-fit { margin: 1.6rem 0 0; }
+
+/* Articles */
+.article { width: min(720px, 92%); margin-inline: auto; padding: clamp(2.5rem, 6vw, 4.5rem) 0 5rem; }
+.article h1 { font-size: clamp(2rem, 4.4vw, 3rem); }
+.article h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); margin-top: 1.7em; }
+.article-by, .article-note { color: var(--muted); font-size: .95rem; }
+.article .lead { max-width: none; color: var(--green-dark); }
+.article-openers { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.article-openers li { background: var(--white); border-radius: 14px; padding: 1rem 1.3rem; box-shadow: var(--shadow-soft); }
+.article-cta { margin-top: 3rem; padding: 2rem; background: var(--sand-2); border-radius: var(--radius); }
+.article-cta h2 { margin-top: 0; }
+.article-cta .btn { margin: .3rem 0 0 .6rem; }
+
 .offers-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.6rem; }
 
 /* Approach */
@@ -554,6 +575,7 @@ h1 .eyebrow { font-family: var(--sans); line-height: 1.5; }
   .card-plain { display: block; }
 
   /* Workshops: shorter picture strip */
+  .lecture-head { grid-template-columns: 1fr; gap: 1.2rem; }
   .offers { gap: .9rem; }
   .offers-title { font-size: 1.4rem; margin: 1.8rem 0 .8rem; }
   .offer-art { height: 120px; }
