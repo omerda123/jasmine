@@ -231,6 +231,7 @@ p { margin: 0 0 1em; }
 .offer li { position: relative; padding-right: 1.2rem; font-size: 1rem; line-height: 1.5; }
 .offer li::before { content: ""; position: absolute; right: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); }
 .offer .offer-note { margin-top: .9rem; color: var(--muted); }
+.card-link { font-weight: 500; color: var(--terracotta-ink); white-space: nowrap; }
 .offer-link { display: inline-block; margin-top: .7rem; font-weight: 500; color: var(--terracotta-ink); }
 .offer h3 + ul { margin-top: .8rem; }
 .workshop-art { border-radius: 999px 999px var(--radius) var(--radius); width: min(100%, 340px); margin-inline: auto; padding: 3rem 2rem 1.5rem; }
