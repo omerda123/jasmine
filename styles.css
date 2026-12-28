@@ -231,6 +231,10 @@ p { margin: 0 0 1em; }
 .offer li { position: relative; padding-right: 1.2rem; font-size: 1rem; line-height: 1.5; }
 .offer li::before { content: ""; position: absolute; right: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); }
 .offer .offer-note { margin-top: .9rem; color: var(--muted); }
+.offer-link { display: inline-block; margin-top: .7rem; font-weight: 500; color: var(--terracotta-ink); }
+.offer h3 + ul { margin-top: .8rem; }
+.workshop-art { border-radius: 999px 999px var(--radius) var(--radius); width: min(100%, 340px); margin-inline: auto; padding: 3rem 2rem 1.5rem; }
+.workshop-art img { width: 210px; height: auto; margin-inline: auto; }
 .offers-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.6rem; }
 
 /* Approach */
@@ -546,6 +550,7 @@ h1 .eyebrow { font-family: var(--sans); line-height: 1.5; }
   .card h3 { font-size: 1.05rem; margin: .1rem 0 .25rem; }
   .card p { font-size: .92rem; line-height: 1.6; }
   .card:hover { transform: none; }
+  .card-plain { display: block; }
 
   /* Workshops: shorter picture strip */
   .offers { gap: .9rem; }
